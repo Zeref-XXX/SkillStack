@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Learning paths for DSA, web development, DevOps and system design.">
+  <title>SkillStack — Choose your path</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/extra.css">
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <section id="home-screen" class="home-screen" hidden>
+    <header class="home-header"><a class="home-brand" href="/">✳ Skill<span>Stack</span></a><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><button class="account-button" data-profile-open type="button">Profile</button></div></header>
+    <div class="home-content"><div class="eyebrow">YOUR SPACE TO GROW</div><h1>What will you learn <em>today?</em></h1><p>Choose a path and make progress at your own pace.</p>
+      <div class="path-grid">
+        <a class="path-choice" href="/?track=dsa"><span class="path-choice-icon">⌘</span><strong>Data Structures &amp; Algorithms</strong><p>Build problem-solving skills, from fundamentals to advanced patterns.</p><span>Explore DSA →</span></a>
+        <a class="path-choice" href="/?track=web"><span class="path-choice-icon">〈/〉</span><strong>Web Development</strong><p>Learn to build and deploy accessible, full-stack applications.</p><span>Explore Web Dev →</span></a>
+        <a class="path-choice" href="/?track=devops"><span class="path-choice-icon">☁</span><strong>DevOps</strong><p>Practice cloud, automation, containers, and reliable operations.</p><span>Explore DevOps →</span></a>
+        <a class="path-choice" href="/?track=system"><span class="path-choice-icon">◈</span><strong>System Design</strong><p>Learn architecture, distributed systems, and design interview trade-offs.</p><span>Explore System Design →</span></a>
+      </div>
+      <p class="home-note">Your progress is saved in this browser. Sign in when cloud storage is configured to sync across devices.</p>
+    </div>
+  </section>
+  <div class="app-shell" id="workspace" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SkillStack home"><span class="brand-mark">✳</span><span>Skill<span class="brand-accent">Stack</span><small>YOUR LEARNING ROADMAP</small></span></a>
+      <div class="sidebar-label">YOUR WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#roadmap"><span>⌘</span> Learning path</a>
+        <a class="nav-link" href="#practice"><span>▤</span> Practice checklist</a>
+        <a class="nav-link" href="#resources"><span>▷</span> Resources</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span>✦</span><strong>Small steps, big progress.</strong><p>Consistency is your greatest algorithm.</p></div>
+        <div class="sidebar-foot">Built for curious minds <span>♥</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div><a class="mobile-brand" href="/">✳ Skill<span>Stack</span></a><span class="breadcrumb"><a href="/">All paths</a> <b>/</b> <strong id="track-name">DSA</strong></span></div><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><button class="account-button" data-profile-open type="button">Profile</button></div></header>
+      <div class="content">
+        <section id="overview" class="hero">
+          <div class="hero-copy"><div class="eyebrow" id="hero-eyebrow"><span>✦</span> YOUR DSA JOURNEY STARTS HERE</div><h1>One step at a time.<br><em>One step ahead.</em></h1><p>A clear path from fundamentals to advanced concepts. Learn at your pace, practice with purpose, and keep track of every win.</p><div class="hero-actions"><a class="button primary" href="#roadmap">Explore learning path <span>↗</span></a><a class="button text-button" href="#practice">Browse checklist <span>→</span></a></div></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div><div class="art-card art-card-back"><span>⌘</span><div></div><div></div></div><div class="art-card art-card-front"><div class="art-top"><span>YOUR PROGRESS</span><b>↗</b></div><div class="art-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-bottom"><span>✦</span> Keep showing up!</div></div><div class="floating-check">✓</div></div>
+        </section>
+
+        <section class="summary-section" aria-label="Your progress">
+          <div class="section-title compact"><div><div class="kicker">THE BIG PICTURE</div><h2>Your progress <span>✦</span></h2></div><span id="sync-label" class="muted">Sign in to save your progress</span></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon purple">◫</div><div><span>ITEMS COMPLETED</span><strong id="solved-stat">0 <small>/ 0</small></strong><p>Your practice, all in one place</p></div></div>
+            <div class="stat-card"><div class="stat-icon peach">⌁</div><div><span>TOPICS COVERED</span><strong id="topics-stat">0 <small>/ 0</small></strong><p>At least one item completed</p></div></div>
+            <div class="stat-card"><div class="stat-icon green">◉</div><div><span>OVERALL PROGRESS</span><strong id="percentage-stat">0<small>%</small></strong><div class="mini-track"><i id="overall-bar"></i></div></div></div>
+          </div>
+        </section>
+
+        <section id="roadmap" class="roadmap-section">
+          <div class="section-title"><div><div class="kicker">YOUR ROADMAP</div><h2>A little structure goes a long way<span class="heading-dot">.</span></h2><p>Follow the path, build your foundation, and level up as you go.</p></div><a class="subtle-link" href="#practice">View checklist <span>↗</span></a></div>
+          <div class="stages" id="stages"></div>
+        </section>
+
+        <section id="practice" class="practice-section">
+          <div class="section-title"><div><div class="kicker">TIME TO PRACTICE</div><h2>Make progress, one step at a time<span class="heading-dot">.</span></h2><p>Follow the links, practice each skill, and check off what you complete.</p></div><span class="problem-count" id="problem-count"></span></div>
+          <div class="toolbar"><label class="search-wrap"><span>⌕</span><span class="sr-only">Search problems</span><input id="search" type="search" placeholder="Search problems or topics..."></label><label><span class="sr-only">Filter by difficulty</span><select id="difficulty"><option value="all">All difficulties</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label><label><span class="sr-only">Filter by status</span><select id="status"><option value="all">All statuses</option><option value="todo">Not solved</option><option value="solved">Solved</option></select></label></div>
+          <div id="topic-filter" class="filter-notice" hidden></div>
+          <div id="problem-list" class="problem-list"></div>
+        </section>
+
+        <section id="resources" class="resources-section"><div class="section-title"><div><div class="kicker">KEEP LEARNING</div><h2>Good resources, better learning<span class="heading-dot">.</span></h2><p>Starting points and topic-specific video searches.</p></div></div><div class="resource-grid" id="resource-grid"></div><p class="resource-disclaimer">Topic video links open YouTube search results, not a specific verified video. External sites may change or require an account.</p></section>
+        <div class="backup-tools"><span>Keep a copy of your progress</span><button type="button" id="export-progress">Export backup ↓</button><button type="button" id="import-progress">Import backup ↑</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
+        <footer><span><b>✳</b> SkillStack</span><span>Made for the journey, not just the destination. ✨</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="profile-dialog"><form id="profile-form"><button type="button" class="close-dialog" id="close-profile" aria-label="Close">×</button><div class="dialog-icon">✳</div><div class="kicker">YOUR LEARNING SPACE</div><h2>Your profile</h2><p id="profile-status">Local profile on this browser.</p><label for="profile-name">Display name</label><input id="profile-name" type="text" maxlength="60" placeholder="Your name"><button class="button primary dialog-submit" type="submit">Save profile</button><p id="profile-message" class="dialog-message" role="status"></p><section class="profile-activity" aria-labelledby="activity-heading"><h3 id="activity-heading">Your activity</h3><p id="profile-activity-status"></p><div id="profile-paths" class="profile-paths"></div><h4>Recently completed</h4><ul id="profile-recent" class="profile-recent"></ul><p class="activity-note">Recent activity shows currently completed items with a recorded update time. Older or imported items may not appear here.</p></section><button class="account-button" id="account-button" type="button">Sign in</button><p>Progress is stored locally until MongoDB and sign-in are configured. Back up each path separately.</p></form></dialog>
+  <dialog id="auth-dialog"><form id="auth-form"><button type="button" class="close-dialog" id="close-dialog" aria-label="Close">×</button><div class="dialog-icon">✳</div><div class="kicker">PICK UP WHERE YOU LEFT OFF</div><h2>Save your progress.</h2><p>Your account, profile and progress are stored in MongoDB. Use the same account on each device.</p><label for="auth-mode">Account action</label><select id="auth-mode"><option value="sign-in">Sign in</option><option value="sign-up">Create account</option></select><div id="signup-name-field" hidden><label for="signup-name">Display name</label><input id="signup-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="password">Password (12–128 characters)</label><input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required><button class="button primary dialog-submit" id="auth-submit" type="submit">Sign in</button><p class="dialog-message" id="auth-message" role="status"></p><small>Email verification and password-recovery email are not configured. Keep your password safe.</small></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

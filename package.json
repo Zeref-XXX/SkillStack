@@ -1,0 +1,22 @@
+{
+  "name": "skillstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server.js",
+    "setup": "node scripts/setup-env.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@better-auth/mongo-adapter": "^1.7.32",
+    "better-auth": "^1.7.32",
+    "mongodb": "^7.9.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
