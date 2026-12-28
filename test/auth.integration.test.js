@@ -50,7 +50,10 @@ test('MongoDB accounts isolate profiles and progress and persist across sign-in'
         cookie: response.headers.getSetCookie().map((entry) => entry.split(';')[0]).join('; ')
       };
     }
-    const password = randomBytes(24).toString('base64url');
+    const short = await request('/api/auth/sign-up/email', { email: 'short@example.test', name: 'Short', password: '1234567' });
+    assert.equal(short.status, 400);
+    const password = randomBytes(6).toString('base64url');
+    assert.equal(password.length, 8);
     const first = await request('/api/auth/sign-up/email', { email: 'first@example.test', name: 'First', password });
     assert.equal(first.status, 200);
     assert.ok(first.cookie);

@@ -20,6 +20,6 @@ export default async function handler(request, response) {
   } catch (error) {
     console.error('Authentication request failed:', error.name);
     if (!response.headersSent) response.writeHead(503, { 'Content-Type': 'application/json' });
-    response.end(JSON.stringify({ message: 'Account service is unavailable. Check your database connection and retry.' }));
+    response.end(JSON.stringify({ message: 'Account service is unavailable. Check MongoDB network and DNS settings, then retry.' }));
   }
 }

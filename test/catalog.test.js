@@ -64,6 +64,14 @@ test('requested curated resources are connected to the appropriate learning path
   }
 });
 
+test('web frontend practice links are individually trackable and connected to their topics', () => {
+  const practice = paths.web.problems.filter((item) => item.id.startsWith('web:frontend-practice:'));
+  assert.ok(practice.some((item) => item.topic === 'JavaScript Fundamentals' && new URL(item.url).hostname === 'leetcode.com'));
+  assert.ok(practice.some((item) => item.topic === 'React' && new URL(item.url).hostname === 'www.greatfrontend.com'));
+  for (const difficulty of ['Easy', 'Medium', 'Hard']) assert.ok(practice.some((item) => item.difficulty === difficulty), difficulty);
+  assert.ok(topicResources(paths.web, 'React').some((resource) => resource.name.includes('Namaste React') && resource.name.includes('paid')));
+});
+
 test('all paths contain distinct, categorized items and working-format resource links', () => {
   const allIds = new Set();
   for (const path of Object.values(paths)) {

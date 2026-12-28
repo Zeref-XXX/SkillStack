@@ -3,7 +3,8 @@ import { progressKey, pendingKeyFor, summarizeActivity } from './activity.js';
 
 const $ = (selector) => document.querySelector(selector);
 const requestedPath = new URLSearchParams(location.search).get('track');
-const hasPath = Object.hasOwn(paths, requestedPath);
+const isProfile = new URLSearchParams(location.search).get('view') === 'profile';
+const hasPath = !isProfile && Object.hasOwn(paths, requestedPath);
 const path = hasPath ? paths[requestedPath] : paths.dsa;
 const { problems, stages } = path;
 const storageKey = progressKey(path.id);
@@ -19,12 +20,14 @@ let toastTimer;
 let cloudConfigured = false;
 let cloudProfile = null;
 let cloudRows = null;
+let profileNameEdited = false;
 
-$('#home-screen').hidden = hasPath;
+$('#home-screen').hidden = hasPath || isProfile;
 $('#workspace').hidden = !hasPath;
+$('#profile-screen').hidden = !isProfile;
 $('#track-name').textContent = path.name;
 $('#hero-eyebrow').textContent = `✦ YOUR ${path.name.toUpperCase()} JOURNEY STARTS HERE`;
-document.title = hasPath ? `${path.name} — SkillStack` : 'SkillStack — Choose your path';
+document.title = isProfile ? 'Your dashboard — SkillStack' : hasPath ? `${path.name} — SkillStack` : 'SkillStack — Choose your path';
 $('#resource-grid').innerHTML = path.resources.map(([title, description, source, url]) =>
   `<a href="${url}" target="_blank" rel="noopener noreferrer"><span class="resource-icon">✦</span><strong>${title}</strong><p>${description}</p><small>${source} ↗</small></a>`
 ).join('');
@@ -165,6 +168,7 @@ function render() {
   renderStats();
   renderStages();
   renderProblems();
+  if (isProfile) renderProfileActivity();
 }
 
 function pendingKey() {
@@ -196,20 +200,72 @@ function renderProfileActivity() {
     pending[track.id] = user ? readStorage(pendingKeyFor(track.id, user.id), {}) : {};
   }
   const summary = summarizeActivity(paths, saved, pending, user ? cloudRows : null, path.id, solved, activityTimes());
+  const pendingAnywhere = Object.values(pending).some((changes) => changes && typeof changes === 'object' && Object.keys(changes).length);
   $('#profile-activity-status').textContent = user
-    ? (busy ? 'Loading account activity…' : syncFailed ? 'Showing cached activity; sync is pending.' : 'Your account activity across all paths.')
-    : 'Your activity on this browser.';
+    ? (busy ? 'Syncing your account…' : syncFailed || pendingAnywhere ? 'Sync pending · showing cached activity' : 'Account synced')
+    : 'Saved on this browser';
+  const completed = summary.sections.reduce((sum, section) => sum + section.completed, 0);
+  const total = summary.sections.reduce((sum, section) => sum + section.total, 0);
+  const covered = summary.sections.reduce((sum, section) => sum + section.topicsCovered, 0);
+  const topics = summary.sections.reduce((sum, section) => sum + section.topicsTotal, 0);
+  $('#profile-total-completed').textContent = completed;
+  $('#profile-total-caption').textContent = `of ${total} total items`;
+  $('#profile-topics').textContent = covered;
+  $('#profile-topics-caption').textContent = `of ${topics} topics`;
+  $('#profile-active-paths').textContent = `${summary.sections.filter((section) => section.completed > 0).length} / ${summary.sections.length}`;
+  const overallPercentage = total ? Math.round(completed / total * 100) : 0;
+  $('#profile-overall').textContent = `${overallPercentage}%`;
+  $('#profile-ring-completed').textContent = completed;
+  $('#profile-ring-total').textContent = `/ ${total} completed`;
+  $('#profile-ring').style.setProperty('--completion', `${overallPercentage}%`);
+  const displayName = user ? (cloudProfile?.displayName || user.name || 'Your profile') : (readStorage('learning-compass-profile-name', '') || 'Your profile');
+  $('#profile-display-name').textContent = displayName;
+  $('#profile-avatar').textContent = displayName === 'Your profile' ? '✦' : [...displayName][0].toLocaleUpperCase();
   const container = $('#profile-paths');
   container.replaceChildren();
   for (const section of summary.sections) {
+    const card = document.createElement('a');
+    card.className = 'profile-path';
+    card.href = `/?track=${encodeURIComponent(section.id)}`;
+    const heading = document.createElement('div');
+    heading.className = 'profile-path-heading';
+    const title = document.createElement('strong');
+    title.textContent = section.name;
+    const percent = document.createElement('span');
+    const percentage = section.total ? Math.round(section.completed / section.total * 100) : 0;
+    percent.textContent = `${percentage}%`;
+    heading.append(title, percent);
+    const counts = document.createElement('div');
+    counts.className = 'profile-path-counts';
+    counts.textContent = `${section.completed} / ${section.total} completed · ${section.topicsCovered} / ${section.topicsTotal} topics started`;
+    const bar = document.createElement('div');
+    bar.className = 'profile-progress-track';
+    const fill = document.createElement('span');
+    fill.style.width = `${percentage}%`;
+    bar.append(fill);
+    card.append(heading, counts, bar);
+    container.append(card);
+  }
+  const difficulties = $('#profile-difficulties');
+  difficulties.replaceChildren();
+  for (const [name, counts] of Object.entries(summary.difficulties)) {
     const row = document.createElement('div');
-    row.className = 'profile-path';
-    const name = document.createElement('span');
-    name.textContent = section.name;
+    row.className = 'profile-difficulty-row';
+    const label = document.createElement('span');
+    label.className = `difficulty ${name.toLowerCase()}`;
+    label.textContent = name;
     const count = document.createElement('strong');
-    count.textContent = `${section.completed} / ${section.total} completed`;
-    row.append(name, count);
-    container.append(row);
+    count.textContent = `${counts.completed} / ${counts.total}`;
+    const header = document.createElement('div');
+    header.className = 'profile-difficulty-heading';
+    header.append(label, count);
+    const bar = document.createElement('div');
+    bar.className = `profile-difficulty-bar ${name.toLowerCase()}`;
+    const fill = document.createElement('span');
+    fill.style.width = `${counts.total ? Math.round(counts.completed / counts.total * 100) : 0}%`;
+    bar.append(fill);
+    row.append(header, bar);
+    difficulties.append(row);
   }
   const list = $('#profile-recent');
   list.replaceChildren();
@@ -304,7 +360,9 @@ async function synchronize() {
   } finally {
     busy = false;
     render();
-    if ($('#profile-dialog').open) renderProfileActivity();
+    if (isProfile && !profileNameEdited) {
+      $('#profile-name').value = user ? (cloudProfile?.displayName ?? user.name ?? '') : readStorage('learning-compass-profile-name', '');
+    }
   }
 }
 
@@ -316,7 +374,10 @@ async function initializeAuth() {
     if (!config.authConfigured) return;
     cloudConfigured = true;
     const session = await authRequest('get-session');
-    if (session?.user) enterAccount(session.user);
+    if (session?.user) {
+      enterAccount(session.user);
+      if (isProfile && !profileNameEdited) $('#profile-name').value = user.name || '';
+    }
     render();
     if (user) await synchronize();
   } catch (error) {
@@ -381,26 +442,18 @@ $('#account-button').addEventListener('click', async () => {
       syncFailed = false;
       guestToMerge = new Set();
       solved = loadSaved(storageKey);
+      profileNameEdited = false;
       $('#profile-name').value = readStorage('learning-compass-profile-name', '');
       render();
-      renderProfileActivity();
       notify('Signed out. The local guest profile is now active.');
     } catch (error) { console.error(error); notify(`Could not sign out: ${error.message}`); }
   } else {
     $('#auth-message').textContent = '';
-    $('#profile-dialog').close();
     $('#auth-dialog').showModal();
   }
 });
 $('#close-dialog').addEventListener('click', () => $('#auth-dialog').close());
-for (const button of document.querySelectorAll('[data-profile-open]')) button.addEventListener('click', () => {
-  $('#profile-name').value = user ? (cloudProfile?.displayName ?? user.name ?? '') : readStorage('learning-compass-profile-name', '');
-  $('#profile-message').textContent = '';
-  renderStats();
-  renderProfileActivity();
-  $('#profile-dialog').showModal();
-});
-$('#close-profile').addEventListener('click', () => $('#profile-dialog').close());
+$('#profile-name').addEventListener('input', () => { profileNameEdited = true; });
 $('#profile-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   if (user && (busy || syncFailed)) {
@@ -417,7 +470,9 @@ $('#profile-form').addEventListener('submit', async (event) => {
     } else if (!writeStorage('learning-compass-profile-name', name)) {
       throw new Error('Could not save your profile');
     }
+    profileNameEdited = false;
     $('#profile-message').textContent = 'Profile saved.';
+    renderProfileActivity();
   } catch (error) {
     console.error(error);
     $('#profile-message').textContent = `Could not save profile: ${error.message}`;
@@ -437,6 +492,7 @@ $('#auth-form').addEventListener('submit', async (event) => {
     });
     if (!result.user) throw new Error('No account returned. Please sign in again.');
     enterAccount(result.user);
+    if (isProfile && !profileNameEdited) $('#profile-name').value = user.name || '';
     $('#password').value = '';
     $('#auth-dialog').close();
     await synchronize();
@@ -494,5 +550,6 @@ $('#backup-file').addEventListener('change', async (event) => {
   } finally { event.target.value = ''; }
 });
 
+if (isProfile) $('#profile-name').value = readStorage('learning-compass-profile-name', '');
 render();
 initializeAuth();

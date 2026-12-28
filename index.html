@@ -15,7 +15,7 @@
 </head>
 <body>
   <section id="home-screen" class="home-screen" hidden>
-    <header class="home-header"><a class="home-brand" href="/">✳ Skill<span>Stack</span></a><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><button class="account-button" data-profile-open type="button">Profile</button></div></header>
+    <header class="home-header"><a class="home-brand" href="/">✳ Skill<span>Stack</span></a><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><a class="account-button" href="/?view=profile">Profile</a></div></header>
     <div class="home-content"><div class="eyebrow">YOUR SPACE TO GROW</div><h1>What will you learn <em>today?</em></h1><p>Choose a path and make progress at your own pace.</p>
       <div class="path-grid">
         <a class="path-choice" href="/?track=dsa"><span class="path-choice-icon">⌘</span><strong>Data Structures &amp; Algorithms</strong><p>Build problem-solving skills, from fundamentals to advanced patterns.</p><span>Explore DSA →</span></a>
@@ -25,6 +25,32 @@
       </div>
       <p class="home-note">Your progress is saved in this browser. Sign in when cloud storage is configured to sync across devices.</p>
     </div>
+  </section>
+  <section id="profile-screen" class="profile-screen" hidden>
+    <header class="home-header"><a class="home-brand" href="/">✳ Skill<span>Stack</span></a><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><a class="account-button" href="/">All paths</a></div></header>
+    <main class="profile-dashboard">
+      <a class="profile-back" href="/">← Back to learning paths</a>
+      <div class="profile-heading"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Your dashboard<span>.</span></h1><p>All your learning, progress and activity in one place.</p></div><span class="profile-sync-badge" id="profile-activity-status" role="status">Saved on this browser</span></div>
+      <section class="profile-overview" aria-label="Overall progress">
+        <div class="profile-metric"><span class="metric-icon purple">◫</span><div><span>ITEMS COMPLETED</span><strong id="profile-total-completed">0</strong><small id="profile-total-caption"></small></div></div>
+        <div class="profile-metric"><span class="metric-icon peach">⌁</span><div><span>TOPICS STARTED</span><strong id="profile-topics">0</strong><small id="profile-topics-caption"></small></div></div>
+        <div class="profile-metric"><span class="metric-icon green">◈</span><div><span>ACTIVE PATHS</span><strong id="profile-active-paths">0</strong><small>At least one item completed</small></div></div>
+        <div class="profile-metric"><span class="metric-icon blue">◉</span><div><span>OVERALL COMPLETION</span><strong id="profile-overall">0%</strong><small>Across all learning paths</small></div></div>
+      </section>
+      <div class="profile-layout">
+        <div class="profile-main-column">
+          <section class="dashboard-card profile-progress-card"><div class="dashboard-card-heading"><div><div class="kicker">YOUR PROGRESS</div><h2>Practice overview</h2><p>A snapshot of your completed checklist items.</p></div></div><div class="profile-progress-overview"><div class="profile-ring" id="profile-ring"><div><strong id="profile-ring-completed">0</strong><span id="profile-ring-total">/ 0 completed</span></div></div><div class="profile-difficulty-panel"><h3>By difficulty</h3><div id="profile-difficulties" class="profile-difficulties"></div></div></div></section>
+          <section class="dashboard-card"><div class="dashboard-card-heading"><div><div class="kicker">KEEP MOVING FORWARD</div><h2>Your learning paths</h2><p>Pick up right where you left off.</p></div><a class="subtle-link" href="/">Explore paths ↗</a></div><div id="profile-paths" class="profile-paths"></div></section>
+          <section class="dashboard-card"><div class="dashboard-card-heading"><div><div class="kicker">YOUR RECENT WINS</div><h2>Recent activity</h2><p>Your latest completed items across all paths.</p></div></div><ul id="profile-recent" class="profile-recent"></ul><p class="activity-note">Only currently completed items with a recorded update time appear here. Older or imported items may not have a date.</p></section>
+        </div>
+        <aside class="profile-side-column">
+          <section class="dashboard-card profile-identity"><div class="profile-avatar" id="profile-avatar" aria-hidden="true">✦</div><div class="kicker">YOUR ACCOUNT</div><h2 id="profile-display-name">Your profile</h2><p id="profile-status">Local profile on this browser.</p><form id="profile-form"><label for="profile-name">Display name</label><input id="profile-name" type="text" maxlength="60" placeholder="Your name"><button class="button primary profile-save" type="submit">Save profile</button><p id="profile-message" class="dialog-message" role="status"></p></form><button class="account-button profile-account-button" id="account-button" type="button">Sign in</button><p class="profile-account-note">Use an account to sync across devices when MongoDB is configured.</p></section>
+          <section class="dashboard-tip"><span>✦</span><div><strong>Every step counts.</strong><p>Small, consistent practice adds up over time.</p><a href="/">Find something to learn →</a></div></section>
+          <p class="profile-backup-note">Back up your progress from each learning path’s checklist page.</p>
+        </aside>
+      </div>
+      <footer><span><b>✳</b> SkillStack</span><span>Made for the journey, not just the destination. ✨</span></footer>
+    </main>
   </section>
   <div class="app-shell" id="workspace" hidden>
     <aside class="sidebar">
@@ -43,7 +69,7 @@
     </aside>
 
     <main>
-      <header class="topbar"><div><a class="mobile-brand" href="/">✳ Skill<span>Stack</span></a><span class="breadcrumb"><a href="/">All paths</a> <b>/</b> <strong id="track-name">DSA</strong></span></div><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><button class="account-button" data-profile-open type="button">Profile</button></div></header>
+      <header class="topbar"><div><a class="mobile-brand" href="/">✳ Skill<span>Stack</span></a><span class="breadcrumb"><a href="/">All paths</a> <b>/</b> <strong id="track-name">DSA</strong></span></div><div class="top-actions"><button class="theme-button" data-theme-toggle type="button" aria-pressed="false" aria-label="Toggle dark mode">☾ <span>Dark mode</span></button><a class="account-button" href="/?view=profile">Profile</a></div></header>
       <div class="content">
         <section id="overview" class="hero">
           <div class="hero-copy"><div class="eyebrow" id="hero-eyebrow"><span>✦</span> YOUR DSA JOURNEY STARTS HERE</div><h1>One step at a time.<br><em>One step ahead.</em></h1><p>A clear path from fundamentals to advanced concepts. Learn at your pace, practice with purpose, and keep track of every win.</p><div class="hero-actions"><a class="button primary" href="#roadmap">Explore learning path <span>↗</span></a><a class="button text-button" href="#practice">Browse checklist <span>→</span></a></div></div>
@@ -77,8 +103,7 @@
       </div>
     </main>
   </div>
-  <dialog id="profile-dialog"><form id="profile-form"><button type="button" class="close-dialog" id="close-profile" aria-label="Close">×</button><div class="dialog-icon">✳</div><div class="kicker">YOUR LEARNING SPACE</div><h2>Your profile</h2><p id="profile-status">Local profile on this browser.</p><label for="profile-name">Display name</label><input id="profile-name" type="text" maxlength="60" placeholder="Your name"><button class="button primary dialog-submit" type="submit">Save profile</button><p id="profile-message" class="dialog-message" role="status"></p><section class="profile-activity" aria-labelledby="activity-heading"><h3 id="activity-heading">Your activity</h3><p id="profile-activity-status"></p><div id="profile-paths" class="profile-paths"></div><h4>Recently completed</h4><ul id="profile-recent" class="profile-recent"></ul><p class="activity-note">Recent activity shows currently completed items with a recorded update time. Older or imported items may not appear here.</p></section><button class="account-button" id="account-button" type="button">Sign in</button><p>Progress is stored locally until MongoDB and sign-in are configured. Back up each path separately.</p></form></dialog>
-  <dialog id="auth-dialog"><form id="auth-form"><button type="button" class="close-dialog" id="close-dialog" aria-label="Close">×</button><div class="dialog-icon">✳</div><div class="kicker">PICK UP WHERE YOU LEFT OFF</div><h2>Save your progress.</h2><p>Your account, profile and progress are stored in MongoDB. Use the same account on each device.</p><label for="auth-mode">Account action</label><select id="auth-mode"><option value="sign-in">Sign in</option><option value="sign-up">Create account</option></select><div id="signup-name-field" hidden><label for="signup-name">Display name</label><input id="signup-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="password">Password (12–128 characters)</label><input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required><button class="button primary dialog-submit" id="auth-submit" type="submit">Sign in</button><p class="dialog-message" id="auth-message" role="status"></p><small>Email verification and password-recovery email are not configured. Keep your password safe.</small></form></dialog>
+  <dialog id="auth-dialog"><form id="auth-form"><button type="button" class="close-dialog" id="close-dialog" aria-label="Close">×</button><div class="dialog-icon">✳</div><div class="kicker">PICK UP WHERE YOU LEFT OFF</div><h2>Save your progress.</h2><p>Your account, profile and progress are stored in MongoDB. Use the same account on each device.</p><label for="auth-mode">Account action</label><select id="auth-mode"><option value="sign-in">Sign in</option><option value="sign-up">Create account</option></select><div id="signup-name-field" hidden><label for="signup-name">Display name</label><input id="signup-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="password">Password (8–128 characters)</label><input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required><button class="button primary dialog-submit" id="auth-submit" type="submit">Sign in</button><p class="dialog-message" id="auth-message" role="status"></p><small>Email verification and password-recovery email are not configured. Keep your password safe.</small></form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

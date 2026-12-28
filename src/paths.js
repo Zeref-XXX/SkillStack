@@ -20,6 +20,34 @@ const webTopics = [
   ['Full-stack Project', 'https://developer.mozilla.org/en-US/docs/Learn_web_development', ['Plan and build a full-stack application', 'Add authentication, tests and error handling', 'Deploy and document your finished project']]
 ];
 
+const frontendPractice = [
+  ['contact-form', 'Build a contact form', 'HTML', 'Easy', 'https://www.greatfrontend.com/questions/user-interface/contact-form', 'GreatFrontEnd · Free + paid'],
+  ['holy-grail', 'Build a three-column page layout', 'CSS', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/holy-grail', 'GreatFrontEnd · Free + paid'],
+  ['counter', 'Implement a counter closure', 'JavaScript Fundamentals', 'Easy', 'https://leetcode.com/problems/counter/', 'LeetCode'],
+  ['array-map', 'Transform an array with a callback', 'JavaScript Fundamentals', 'Easy', 'https://leetcode.com/problems/apply-transform-over-each-element-in-array/', 'LeetCode'],
+  ['array-filter', 'Filter an array with a callback', 'JavaScript Fundamentals', 'Easy', 'https://leetcode.com/problems/filter-elements-from-array/', 'LeetCode'],
+  ['array-reduce', 'Implement an array reduction', 'JavaScript Fundamentals', 'Easy', 'https://leetcode.com/problems/array-reduce-transformation/', 'LeetCode'],
+  ['function-composition', 'Compose a sequence of functions', 'JavaScript Fundamentals', 'Medium', 'https://leetcode.com/problems/function-composition/', 'LeetCode'],
+  ['debounce', 'Implement debounce for repeated calls', 'Async & APIs', 'Medium', 'https://leetcode.com/problems/debounce/', 'LeetCode'],
+  ['promise-timeout', 'Apply a time limit to a promise', 'Async & APIs', 'Medium', 'https://leetcode.com/problems/promise-time-limit/', 'LeetCode'],
+  ['api-search', 'Build a debounced API search with cancellation and stale-response handling', 'Async & APIs', 'Hard', 'https://developer.mozilla.org/en-US/docs/Web/API/AbortController', 'MDN · Self-guided'],
+  ['accordion', 'Build an interactive accordion', 'React', 'Easy', 'https://www.greatfrontend.com/questions/user-interface/accordion', 'GreatFrontEnd · Free + paid'],
+  ['todo-list', 'Build a todo list', 'React', 'Easy', 'https://www.greatfrontend.com/questions/user-interface/todo-list', 'GreatFrontEnd · Free + paid'],
+  ['tabs', 'Build independently controlled tabs', 'React', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/tabs', 'GreatFrontEnd · Free + paid'],
+  ['traffic-light', 'Build a timed traffic light', 'React', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/traffic-light', 'GreatFrontEnd · Free + paid'],
+  ['star-rating', 'Build an interactive star rating', 'React', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/star-rating', 'GreatFrontEnd · Free + paid'],
+  ['carousel', 'Build an image carousel with navigation', 'React', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/image-carousel', 'GreatFrontEnd · Free + paid'],
+  ['tic-tac-toe', 'Build tic-tac-toe with reset and winner detection', 'React', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/tic-tac-toe', 'GreatFrontEnd · Free + paid'],
+  ['data-table', 'Build a paginated data table', 'React', 'Medium', 'https://www.greatfrontend.com/questions/user-interface/data-table', 'GreatFrontEnd · Free + paid'],
+  ['transfer-list', 'Build a keyboard-accessible transfer list', 'React', 'Hard', 'https://www.greatfrontend.com/questions/user-interface/transfer-list', 'GreatFrontEnd · Free + paid'],
+  ['react-directory', 'Build a searchable directory with loading and error states', 'React', 'Hard', 'https://react.dev/learn', 'React · Self-guided'],
+  ['react-dashboard', 'Build a dashboard with filters, pagination and URL-synced state', 'Routing & State', 'Hard', 'https://react.dev/learn/managing-state', 'React · Self-guided'],
+  ['accessible-dialog', 'Build a dialog with focus management and keyboard controls', 'Accessibility', 'Hard', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog', 'MDN · Self-guided'],
+  ['ui-tests', 'Test an async search flow, errors and keyboard interactions', 'Testing', 'Hard', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing', 'MDN · Self-guided']
+].map(([slug, title, topic, difficulty, url, source]) => ({
+  id: `web:frontend-practice:${slug}`, title, topic, difficulty, url, source, platform: 'docs'
+}));
+
 const devopsTopics = [
   ['Linux Fundamentals', 'https://ubuntu.com/tutorials/command-line-for-beginners', ['Navigate files and directories in a terminal', 'Manage files, permissions and processes', 'Inspect logs and troubleshoot a service']],
   ['Networking', 'https://www.cloudflare.com/learning/network-layer/what-is-a-computer-network/', ['Explain IP addresses, DNS and ports', 'Inspect DNS and HTTP connectivity', 'Explain TLS, proxies and load balancers']],
@@ -92,6 +120,9 @@ export const paths = {
   },
   web: makePath('web', 'Web Development', webTopics, [6, 12], ['freeCodeCamp', 'Traversy Media', 'The Net Ninja', 'CodeWithHarry'], [
     ['Frontend interview practice', 'JavaScript, UI and React practice. Some questions and solutions require a paid plan.', 'GreatFrontEnd · Free + paid', 'https://www.greatfrontend.com/questions'],
+    ['30 Days of JavaScript', 'A hands-on JavaScript problem set covering functions, arrays and async code.', 'LeetCode · Study plan', 'https://leetcode.com/studyplan/30-days-of-javascript/'],
+    ['Namaste React', 'Akshay Saini’s project-based React course. Paid course; free alternatives are listed here too.', 'NamasteDev · Paid', 'https://namastedev.com/learn/namaste-react'],
+    ['Namaste React playlist', 'Public videos from Akshay Saini; course content may require enrollment.', 'Namaste React · YouTube', 'https://www.youtube.com/playlist?list=PLlasXeu85E9dg5N37gDfclwzTqtoW7h5j'],
     ['Frontend system design', 'Architecture and interview preparation; some material may require a subscription.', 'GreatFrontEnd · Free + paid', 'https://www.greatfrontend.com/front-end-system-design'],
     ['Web development guides', 'Learn the web from the ground up.', 'MDN', 'https://developer.mozilla.org/en-US/docs/Learn_web_development'],
     ['Hands-on curriculum', 'Practice frontend and backend development.', 'freeCodeCamp', 'https://www.freecodecamp.org/learn/'],
@@ -120,6 +151,7 @@ export const paths = {
     ['System design roadmap', 'A complementary roadmap for reviewing distributed-system concepts.', 'roadmap.sh', 'https://roadmap.sh/system-design']
   ])
 };
+paths.web.problems.push(...frontendPractice);
 
 export function topicResources(path, topic) {
   const links = [];
@@ -139,6 +171,12 @@ export function topicResources(path, topic) {
   if (path.id === 'system' && ['Networking & API Design', 'Data Modeling & Indexes', 'Caching & CDNs', 'Queues & Event-driven Systems'].includes(topic)) channel('Sriniously', 'sriniously');
   if (path.id === 'web' && ['HTML', 'CSS', 'JavaScript Fundamentals', 'Async & APIs', 'React', 'Routing & State', 'Accessibility', 'Testing'].includes(topic)) {
     links.push({ name: 'GreatFrontEnd practice (free + paid)', url: 'https://www.greatfrontend.com/questions' });
+  }
+  if (path.id === 'web' && ['JavaScript Fundamentals', 'Async & APIs'].includes(topic)) {
+    links.push({ name: 'LeetCode JavaScript study plan', url: 'https://leetcode.com/studyplan/30-days-of-javascript/' });
+  }
+  if (path.id === 'web' && ['React', 'Routing & State'].includes(topic)) {
+    links.push({ name: 'Namaste React course (paid)', url: 'https://namastedev.com/learn/namaste-react' });
   }
   if (path.id === 'system' && topic === 'Frontend System Design') {
     links.push({ name: 'Free alternative: web.dev', url: 'https://web.dev/learn' });

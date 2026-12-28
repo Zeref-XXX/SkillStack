@@ -31,25 +31,94 @@
 .home-content .home-note { font-size: 11px; margin-top: 28px; }
 [data-theme="dark"] .home-header, [data-theme="dark"] .path-choice { background: #22202c; border-color: #363340; }
 [data-theme="dark"] .home-brand { color: #e8e4f0; }
-.profile-activity { border-top: 1px solid #eeebf0; margin: 20px 0; padding-top: 16px; }
-.profile-activity h3, .profile-activity h4 { font-family: Outfit, sans-serif; margin: 0 0 10px; }
-.profile-activity h4 { margin-top: 18px; font-size: 13px; }
-.profile-paths { display: grid; gap: 7px; }
-.profile-path { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: 6px; background: #f7f5fb; font-size: 11px; }
-.profile-path strong { color: #765bc6; white-space: nowrap; }
+.profile-dashboard { max-width: 1250px; width: auto; margin: auto; padding: 40px 6% 0; }
+.profile-back { color: #8065c8; font-size: 12px; font-weight: 700; }
+.profile-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 34px 0 26px; }
+.profile-heading h1 { font: 700 clamp(32px, 4vw, 46px) Outfit, sans-serif; letter-spacing: -1.5px; margin: 9px 0; }
+.profile-heading h1 span { color: #8e6bef; }
+.profile-heading p, .dashboard-card p { color: #898592; font-size: 12px; line-height: 1.6; margin: 6px 0 0; }
+.profile-sync-badge { border-radius: 20px; padding: 9px 13px; background: #eee9fb; color: #7054b8; font-size: 11px; font-weight: 700; }
+.profile-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.profile-metric, .dashboard-card { background: #fff; border: 1px solid #ebe8ef; border-radius: 10px; }
+.profile-metric { display: flex; gap: 12px; padding: 18px; min-width: 0; }
+.metric-icon { width: 36px; height: 36px; display: grid; place-items: center; flex-shrink: 0; border-radius: 8px; font-size: 20px; }
+.metric-icon.purple { background: #f1edfc; color: #8b6fe0; }
+.metric-icon.peach { background: #fff0e8; color: #d78c62; }
+.metric-icon.green { background: #e8f5ed; color: #69a985; }
+.metric-icon.blue { background: #eaf3fb; color: #6999c3; }
+.profile-metric div { min-width: 0; }
+.profile-metric div > span { display: block; font-size: 9px; font-weight: 700; color: #96919f; letter-spacing: .5px; }
+.profile-metric strong { display: block; font: 600 25px Outfit, sans-serif; margin: 6px 0 2px; }
+.profile-metric small { color: #96919f; font-size: 10px; }
+.profile-layout { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2.4fr); gap: 16px; margin-top: 16px; }
+.profile-main-column, .profile-side-column { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.profile-side-column { grid-column: 1; grid-row: 1; }
+.profile-main-column { grid-column: 2; grid-row: 1; }
+.dashboard-card { padding: 23px; }
+.dashboard-card h2 { font: 600 20px Outfit, sans-serif; margin: 7px 0 0; }
+.dashboard-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.profile-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.profile-path { display: block; padding: 15px; border: 1px solid #eeeaf4; border-radius: 8px; background: #faf9fd; }
+.profile-path:hover { border-color: #9c83e2; }
+.profile-path-heading { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.profile-path-heading span { color: #795cda; font-weight: 700; }
+.profile-path-counts { color: #898592; font-size: 10px; line-height: 1.5; margin: 9px 0; }
+.profile-progress-track { height: 5px; background: #e9e6ef; border-radius: 10px; overflow: hidden; }
+.profile-progress-track span { display: block; height: 100%; background: #9174e4; border-radius: inherit; }
 .profile-recent { list-style: none; margin: 0; padding: 0; }
-.profile-recent li { padding: 7px 0; border-top: 1px solid #eeebf0; font-size: 11px; line-height: 1.5; }
+.profile-recent li { padding: 11px 0; border-top: 1px solid #eeebf0; font-size: 12px; line-height: 1.5; }
 .profile-recent small { display: block; color: #898592; }
-.profile-activity .activity-note { font-size: 10px; }
+.dashboard-card .activity-note, .profile-backup-note { font-size: 10px; color: #898592; line-height: 1.6; }
+.profile-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: #eee9fb; color: #795cda; font: 700 22px Outfit, sans-serif; margin-bottom: 16px; }
+.profile-identity label { display: block; font-size: 11px; font-weight: 700; margin: 18px 0 7px; }
+.profile-identity input { width: 100%; border: 1px solid #e7e3eb; border-radius: 6px; padding: 11px; background: transparent; color: inherit; font-size: 12px; }
+.profile-save, .profile-account-button { width: 100%; margin-top: 10px; }
+.profile-identity .dialog-message { color: #765bd3; }
+.profile-identity .profile-account-note { font-size: 10px; }
+.profile-progress-overview { display: flex; align-items: center; justify-content: space-around; gap: 30px; padding: 5px 5% 10px; }
+.profile-ring { --completion: 0%; display: grid; place-items: center; flex-shrink: 0; width: 158px; height: 158px; border-radius: 50%; background: conic-gradient(#8b6fe0 var(--completion), #eeebf3 0); }
+.profile-ring > div { display: grid; place-content: center; width: 136px; height: 136px; border-radius: 50%; background: #fff; text-align: center; }
+.profile-ring strong { font: 600 32px Outfit, sans-serif; }
+.profile-ring span { color: #898592; font-size: 10px; }
+.profile-difficulty-panel { width: min(100%, 300px); }
+.profile-difficulty-panel h3 { font: 600 15px Outfit, sans-serif; margin: 0; }
+.profile-difficulties { display: grid; gap: 13px; margin-top: 16px; }
+.profile-difficulty-row { font-size: 11px; }
+.profile-difficulty-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.profile-difficulty-bar { height: 5px; background: #eeebf3; border-radius: 10px; overflow: hidden; }
+.profile-difficulty-bar span { display: block; height: 100%; background: #8b6fe0; border-radius: inherit; }
+.profile-difficulty-bar.easy span { background: #72ad8d; }
+.profile-difficulty-bar.medium span { background: #d9a25c; }
+.profile-difficulty-bar.hard span { background: #dc8187; }
+.dashboard-tip { display: flex; gap: 12px; padding: 18px; border-radius: 10px; background: #eee9fb; color: #66518d; font-size: 12px; }
+.dashboard-tip > span { font-size: 20px; color: #8b6be0; }
+.dashboard-tip p { font-size: 11px; line-height: 1.6; margin: 7px 0; }
+.dashboard-tip a { font-size: 11px; font-weight: 700; }
 dialog select { width: 100%; padding: 10px; border: 1px solid #e7e3eb; border-radius: 6px; background: transparent; color: inherit; }
-[data-theme="dark"] .profile-activity, [data-theme="dark"] .profile-recent li { border-color: #3a3546; }
-[data-theme="dark"] .profile-path { background: #2b2737; }
-[data-theme="dark"] .profile-path strong { color: #c5b6ed; }
+[data-theme="dark"] .profile-metric, [data-theme="dark"] .dashboard-card { background: #22202c; border-color: #363340; }
+[data-theme="dark"] .profile-recent li, [data-theme="dark"] .profile-difficulty-row, [data-theme="dark"] .profile-identity input { border-color: #3a3546; }
+[data-theme="dark"] .profile-path { background: #2b2737; border-color: #3a3546; }
+[data-theme="dark"] .profile-path-heading span { color: #c5b6ed; }
+[data-theme="dark"] .profile-progress-track { background: #403b4b; }
+[data-theme="dark"] .profile-ring { background: conic-gradient(#a78af5 var(--completion), #403b4b 0); }
+[data-theme="dark"] .profile-ring > div { background: #22202c; }
+[data-theme="dark"] .profile-difficulty-bar { background: #403b4b; }
+[data-theme="dark"] .profile-sync-badge, [data-theme="dark"] .dashboard-tip, [data-theme="dark"] .profile-avatar { background: #342d45; color: #d5c7f7; }
+@media (max-width: 900px) {
+  .profile-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-side-column, .profile-main-column { grid-column: auto; grid-row: auto; }
+  .profile-side-column { order: -1; }
+}
 @media (max-width: 700px) {
   .home-content { padding: 65px 6%; }
   .path-grid { grid-template-columns: 1fr; }
   .path-choice { min-height: 190px; }
   .home-brand { font-size: 16px; }
+  .profile-dashboard { padding: 30px 6% 0; }
+  .profile-heading { align-items: flex-start; flex-direction: column; }
+  .profile-paths { grid-template-columns: 1fr; }
+  .profile-progress-overview { flex-wrap: wrap; }
 }
 .backup-tools {
   display: flex;

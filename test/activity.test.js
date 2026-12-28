@@ -29,3 +29,23 @@ test('track and user keys keep progress queues separate', () => {
   assert.notEqual(pendingKeyFor('web', 'user-1'), pendingKeyFor('web', 'user-2'));
   assert.notEqual(pendingKeyFor('dsa', 'user-1'), pendingKeyFor('web', 'user-1'));
 });
+
+test('dashboard counts topics and difficulties after pending changes across paths', () => {
+  const tracks = {
+    dsa: { id: 'dsa', name: 'DSA', problems: [
+      { id: 'a', title: 'A', topic: 'Arrays', difficulty: 'Easy' },
+      { id: 'b', title: 'B', topic: 'Arrays', difficulty: 'Hard' },
+      { id: 'c', title: 'C', topic: 'Trees', difficulty: 'Medium' }
+    ] },
+    web: { id: 'web', name: 'Web', problems: [
+      { id: 'd', title: 'D', topic: 'React', difficulty: 'Medium' }
+    ] }
+  };
+  const summary = summarizeActivity(tracks, { dsa: ['a', 'b'], web: [] }, { dsa: { b: false }, web: { d: true } }, null, 'dsa', new Set(['a']), {});
+  assert.deepEqual(summary.sections.map(({ completed, topicsCovered, topicsTotal }) => ({ completed, topicsCovered, topicsTotal })), [
+    { completed: 1, topicsCovered: 1, topicsTotal: 2 },
+    { completed: 1, topicsCovered: 1, topicsTotal: 1 }
+  ]);
+  assert.deepEqual(summary.difficulties, { Easy: { completed: 1, total: 1 }, Medium: { completed: 1, total: 2 }, Hard: { completed: 0, total: 1 } });
+  assert.deepEqual(summary.recent, []);
+});

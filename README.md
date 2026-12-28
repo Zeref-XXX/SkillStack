@@ -47,7 +47,7 @@ Restart the server and refresh the browser after editing settings. `.env.local` 
 2. Obtain the connection string in Atlas's Connect flow. Replace `<db_password>` with your database user's actual password, not your Atlas website password or a password-reset label.
 3. Configure MongoDB network access for the machine or hosting environment running the app. Do not open access more broadly than necessary.
 4. Put the URI in `.env.local`, run `npm run setup` if you have not already, then restart.
-5. Open **Profile** → **Sign in**, select **Create account**, and enter a display name, email and a password of 12–128 characters.
+5. Open **Profile** → **Sign in**, select **Create account**, and enter a display name, email and a password of 8–128 characters.
 6. On another device, open the same deployed site and sign in using that account. Each path loads and syncs when visited.
 
 Better Auth manages password hashing and database-backed cookie sessions. Passwords are not stored in plain text. Users, credentials, sessions, profiles, progress, and authentication rate-limit data are stored in MongoDB. Auth session cookies are HttpOnly; the browser sends them to same-origin APIs.
@@ -75,28 +75,29 @@ Home (/)
 - Search by title or topic; filter by difficulty or solved status.
 - Check completed items to update that path's totals, topic counts and progress bars.
 - Use **All paths** or the SkillStack logo to return home.
-- Theme switches on the home screen and in each path share a browser-local preference.
+- Theme switches on the home screen, dashboard and each path share a browser-local preference.
 
 ### Resources and access
 
 - **DSA:** practice problems on LeetCode; videos searched by Striver, Rohit Negi, Abdul Bari and NeetCode, plus Coder Army and Shivansh Vasu channels.
-- **Web Development:** MDN, React, freeCodeCamp, The Odin Project, GreatFrontEnd practice links, Chai aur Code, Shivansh Vasu, Coder Army and Sriniously. Sriniously is linked on backend-related topics.
+- **Web Development:** MDN, React, freeCodeCamp, The Odin Project, direct GreatFrontEnd UI challenges, LeetCode JavaScript exercises, Namaste React, Chai aur Code, Shivansh Vasu, Coder Army and Sriniously. Sriniously is linked on backend-related topics.
 - **DevOps:** official Linux, Docker and Kubernetes material; Harkirat Singh, TechWorld with Nana, Abhishek Veeramalla and freeCodeCamp topic video searches. The resource section includes Harkirat's public channel and optional 100xDevs cohorts.
 - **System Design:** System Design Primer, Google SRE, Microsoft architecture patterns, Redis/Kafka material, ByteByteGo, Sriniously for backend perspectives, and frontend system design from GreatFrontEnd; video searches include Gaurav Sen and Hussein Nasser.
 
 Requested creator links appear as direct channel cards and channel-scoped searches under relevant topics. A search link helps find matching content; it is not a claim that the channel contains a specific lesson for every topic.
 
-GreatFrontEnd, ByteByteGo, and 100xDevs can have paid material; these links are labeled as optional or free + paid. Free documentation and alternatives remain available. Paid content is not reproduced or unlocked by this app.
+GreatFrontEnd, ByteByteGo, and 100xDevs can have paid material; Namaste React is a paid course. These links are labeled, and free documentation and alternatives remain available. Paid content is not reproduced or unlocked by this app.
 
-DSA entries link to hosted problems. Other paths contain suggested exercises linked to documentation or learning resources, not externally hosted problem statements. Difficulty is approximate. Video links are YouTube searches, not hand-verified individual videos. External URLs, prices and availability can change; not every resource could be fetched during development. Review cloud costs before practicing and clean up created resources.
+DSA entries link to hosted problems. The Web Development checklist also includes beginner, intermediate, and hard frontend practice questions from LeetCode and GreatFrontEnd, alongside self-guided exercises linked to documentation. Other paths contain suggested exercises linked to learning resources, not externally hosted problem statements. Difficulty is approximate. Topic video links are YouTube searches, not hand-verified individual videos. External URLs, prices and availability can change; not every resource could be fetched during development. Review cloud costs before practicing and clean up created resources.
 
 ### Per-user profile and activity
 
-**Profile** shows your display name, signed-in email, completed totals for every path, and up to five recently completed items with recorded update times. Each authenticated account is scoped by its server-validated user ID.
+**Profile** opens a dashboard with your display name, signed-in email, overall completion, topics started, per-path progress, difficulty breakdown, and up to ten recently completed items with recorded update times. Each path card links to its checklist. Each authenticated account is scoped by its server-validated user ID.
 
 Activity is a snapshot, not an immutable event history: unchecked items disappear, and older/imported items might lack a recorded date. Cloud dates reflect server updates and can be later than completion when offline changes are synced.
 
 Guests share one local profile per browser origin; they are not separate authenticated identities. Signed-in caches and activity times are keyed by user ID, separate from guest data.
+The dashboard combines account data, cached progress, and pending changes. Guest progress and pending updates for each path are merged or retried when that path is opened; pending updates in other paths remain marked as pending until then.
 
 ## 5. Storage and synchronization flow
 
@@ -135,7 +136,7 @@ Backups exclude passwords, sessions, profile names, theme and activity timestamp
 
 | Location | Responsibility |
 | --- | --- |
-| [`index.html`](index.html) | Home choices, workspace, profile/activity and account dialogs, SkillStack branding. |
+| [`index.html`](index.html) | Home choices, workspace, profile dashboard and account dialog, SkillStack branding. |
 | [`styles.css`](styles.css), [`extra.css`](extra.css) | Styling, responsive layout, resource tags, profile activity, dark mode. |
 | [`src/data.js`](src/data.js) | DSA stages, topic lists and practice-problem catalog. |
 | [`src/paths.js`](src/paths.js) | Other curricula, path resources, educators and topic-specific practice links. |
@@ -166,7 +167,7 @@ Do not upload `.env.local`. Do not enable a database connection from frontend co
 ## 9. Troubleshooting and tests
 
 - **Cloud sync not configured:** check the MongoDB URI, auth secret length and auth URL; restart and refresh.
-- **MongoDB `ESERVFAIL` / `querySrv`:** the DNS lookup failed before authentication. Check the Atlas hostname, network/VPN and DNS resolver. A successful standalone lookup does not prove that every driver lookup will succeed.
+- **MongoDB `ESERVFAIL`, `ENOTFOUND`, `querySrv` or `queryTxt`:** DNS resolution failed before authentication. The app retries DNS-related failures and connection timeouts twice, but persistent failures still require fixing the network/VPN or DNS resolver. Check the Atlas hostname and try another network; a successful standalone lookup or Compass connection does not prove every lookup will succeed.
 - **Authentication error after DNS succeeds:** verify the database username/password and network access; Atlas website credentials are not database-user credentials.
 - **Sign-in or profile save fails:** check the configured origin, HTTPS/cookies in production, database connectivity and server logs. Rate limits can temporarily reject repeated sign-in attempts.
 - **Sync pending:** keep browser data intact, restore connectivity and reload. Open each path separately.
